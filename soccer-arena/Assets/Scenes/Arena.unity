@@ -510,6 +510,46 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+--- !u!135 &102045121 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 7216498003413301356, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+  m_PrefabInstance: {fileID: 102045120}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &102045122 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 978281789645281699, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+  m_PrefabInstance: {fileID: 102045120}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &102045123 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 4207361768829908119, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+  m_PrefabInstance: {fileID: 102045120}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &102045124 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 7932427160619394386, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+  m_PrefabInstance: {fileID: 102045120}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &102045125 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 884721455656781851, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+  m_PrefabInstance: {fileID: 102045120}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &102045126 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 3784823569683690542, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+  m_PrefabInstance: {fileID: 102045120}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &102045127 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 6759196510249729524, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+  m_PrefabInstance: {fileID: 102045120}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &102045128 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 2423147187847350764, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+  m_PrefabInstance: {fileID: 102045120}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &125165880
 GameObject:
   m_ObjectHideFlags: 0
@@ -7974,6 +8014,46 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+--- !u!135 &1174727471 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 449704245631473466, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+  m_PrefabInstance: {fileID: 1174727470}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &1174727472 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 2259541385207209967, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+  m_PrefabInstance: {fileID: 1174727470}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &1174727473 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 4988546471479824421, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+  m_PrefabInstance: {fileID: 1174727470}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &1174727474 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 6001531362735091743, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+  m_PrefabInstance: {fileID: 1174727470}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &1174727475 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 3210258171468320114, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+  m_PrefabInstance: {fileID: 1174727470}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &1174727476 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 8726183939411464391, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+  m_PrefabInstance: {fileID: 1174727470}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &1174727477 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 2875193747693736188, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+  m_PrefabInstance: {fileID: 1174727470}
+  m_PrefabAsset: {fileID: 0}
+--- !u!135 &1174727478 stripped
+SphereCollider:
+  m_CorrespondingSourceObject: {fileID: 617789303688266465, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+  m_PrefabInstance: {fileID: 1174727470}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1239431428
 GameObject:
   m_ObjectHideFlags: 0
@@ -10430,6 +10510,54 @@ Cloth:
   m_SphereColliders:
   - first: {fileID: 130463911}
     second: {fileID: 0}
+  - first: {fileID: 1174727478}
+    second: {fileID: 1174727477}
+  - first: {fileID: 1174727478}
+    second: {fileID: 1174727476}
+  - first: {fileID: 1174727478}
+    second: {fileID: 1174727475}
+  - first: {fileID: 1174727477}
+    second: {fileID: 1174727474}
+  - first: {fileID: 1174727477}
+    second: {fileID: 1174727473}
+  - first: {fileID: 1174727476}
+    second: {fileID: 1174727474}
+  - first: {fileID: 1174727476}
+    second: {fileID: 1174727472}
+  - first: {fileID: 1174727474}
+    second: {fileID: 1174727471}
+  - first: {fileID: 1174727475}
+    second: {fileID: 1174727473}
+  - first: {fileID: 1174727475}
+    second: {fileID: 1174727472}
+  - first: {fileID: 1174727473}
+    second: {fileID: 1174727471}
+  - first: {fileID: 1174727472}
+    second: {fileID: 1174727471}
+  - first: {fileID: 102045128}
+    second: {fileID: 102045127}
+  - first: {fileID: 102045128}
+    second: {fileID: 102045126}
+  - first: {fileID: 102045128}
+    second: {fileID: 102045125}
+  - first: {fileID: 102045127}
+    second: {fileID: 102045124}
+  - first: {fileID: 102045127}
+    second: {fileID: 102045123}
+  - first: {fileID: 102045126}
+    second: {fileID: 102045124}
+  - first: {fileID: 102045126}
+    second: {fileID: 102045122}
+  - first: {fileID: 102045124}
+    second: {fileID: 102045121}
+  - first: {fileID: 102045125}
+    second: {fileID: 102045123}
+  - first: {fileID: 102045125}
+    second: {fileID: 102045122}
+  - first: {fileID: 102045123}
+    second: {fileID: 102045121}
+  - first: {fileID: 102045122}
+    second: {fileID: 102045121}
   m_SelfCollisionDistance: 0
   m_SelfCollisionStiffness: 0.2
   m_SelfAndInterCollisionIndices: 
@@ -14321,6 +14449,54 @@ Cloth:
   m_SphereColliders:
   - first: {fileID: 130463911}
     second: {fileID: 0}
+  - first: {fileID: 1174727478}
+    second: {fileID: 1174727477}
+  - first: {fileID: 1174727478}
+    second: {fileID: 1174727476}
+  - first: {fileID: 1174727478}
+    second: {fileID: 1174727475}
+  - first: {fileID: 1174727477}
+    second: {fileID: 1174727474}
+  - first: {fileID: 1174727477}
+    second: {fileID: 1174727473}
+  - first: {fileID: 1174727476}
+    second: {fileID: 1174727474}
+  - first: {fileID: 1174727476}
+    second: {fileID: 1174727472}
+  - first: {fileID: 1174727474}
+    second: {fileID: 1174727471}
+  - first: {fileID: 1174727475}
+    second: {fileID: 1174727473}
+  - first: {fileID: 1174727475}
+    second: {fileID: 1174727472}
+  - first: {fileID: 1174727473}
+    second: {fileID: 1174727471}
+  - first: {fileID: 1174727472}
+    second: {fileID: 1174727471}
+  - first: {fileID: 102045128}
+    second: {fileID: 102045127}
+  - first: {fileID: 102045128}
+    second: {fileID: 102045126}
+  - first: {fileID: 102045128}
+    second: {fileID: 102045125}
+  - first: {fileID: 102045127}
+    second: {fileID: 102045124}
+  - first: {fileID: 102045127}
+    second: {fileID: 102045123}
+  - first: {fileID: 102045126}
+    second: {fileID: 102045124}
+  - first: {fileID: 102045126}
+    second: {fileID: 102045122}
+  - first: {fileID: 102045124}
+    second: {fileID: 102045121}
+  - first: {fileID: 102045125}
+    second: {fileID: 102045123}
+  - first: {fileID: 102045125}
+    second: {fileID: 102045122}
+  - first: {fileID: 102045123}
+    second: {fileID: 102045121}
+  - first: {fileID: 102045122}
+    second: {fileID: 102045121}
   m_SelfCollisionDistance: 0
   m_SelfCollisionStiffness: 0.2
   m_SelfAndInterCollisionIndices: 
