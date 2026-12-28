@@ -5472,6 +5472,74 @@ Transform:
   - {fileID: 1735756608}
   m_Father: {fileID: 1513692372}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &466104064
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 466104065}
+  - component: {fileID: 466104067}
+  - component: {fileID: 466104066}
+  m_Layer: 0
+  m_Name: GoalZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &466104065
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466104064}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.4, y: 1.45, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1619140826}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &466104066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466104064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8dd0ccb9e71640d9b2ba144f5805dfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoalZone
+  game: {fileID: 647205255}
+  redScores: 1
+--- !u!65 &466104067
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 466104064}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6, y: 2.9, z: 5.9}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &552791700
 GameObject:
   m_ObjectHideFlags: 0
@@ -6382,6 +6450,60 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &647205254
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 647205256}
+  - component: {fileID: 647205255}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &647205255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647205254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59a208242f706423fa4740c77b98b486, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  ball: {fileID: 873733315}
+  redPlayer: {fileID: 910173573}
+  bluePlayer: {fileID: 1761444687}
+  scoreText: {fileID: 1239431430}
+  timeText: {fileID: 677176975}
+  matchDuration: 20
+  resetDelay: 2
+  ballRandomRange: 2
+  playerRandomRange: 1
+  playerRandomAngle: 30
+--- !u!4 &647205256
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 647205254}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &655683810
 GameObject:
   m_ObjectHideFlags: 0
@@ -7108,6 +7230,11 @@ Mesh:
 Rigidbody:
   m_CorrespondingSourceObject: {fileID: 3119486990217497419, guid: e820ad5df545a43a5aeda7c9d4018448, type: 3}
   m_PrefabInstance: {fileID: 130463910}
+  m_PrefabAsset: {fileID: 0}
+--- !u!54 &910173573 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 5194136955625408500, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+  m_PrefabInstance: {fileID: 1174727470}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &943846196
 GameObject:
@@ -11466,6 +11593,7 @@ Transform:
   - {fileID: 1105731778}
   - {fileID: 690838688}
   - {fileID: 1359623338}
+  - {fileID: 466104065}
   m_Father: {fileID: 1513692372}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!43 &1682630698
@@ -14261,6 +14389,11 @@ SkinnedMeshRenderer:
     m_Center: {x: -1, y: 1.5, z: 0}
     m_Extent: {x: 1, y: 1.5, z: 3}
   m_DirtyAABB: 0
+--- !u!54 &1761444687 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 5692984459346191435, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+  m_PrefabInstance: {fileID: 102045120}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1781743912
 GameObject:
   m_ObjectHideFlags: 0
@@ -14299,6 +14432,74 @@ Transform:
   - {fileID: 427971859}
   m_Father: {fileID: 2116584822}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1811116039
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1811116040}
+  - component: {fileID: 1811116042}
+  - component: {fileID: 1811116041}
+  m_Layer: 0
+  m_Name: GoalZone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1811116040
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811116039}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -11.4, y: 1.45, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2116584822}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1811116041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811116039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8dd0ccb9e71640d9b2ba144f5805dfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GoalZone
+  game: {fileID: 647205255}
+  redScores: 0
+--- !u!65 &1811116042
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811116039}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.6, y: 2.9, z: 5.9}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!43 &1824504961
 Mesh:
   m_ObjectHideFlags: 0
@@ -16151,6 +16352,7 @@ Transform:
   - {fileID: 1988912063}
   - {fileID: 1781743913}
   - {fileID: 1737994041}
+  - {fileID: 1811116040}
   m_Father: {fileID: 1513692372}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2126555349
@@ -16254,3 +16456,4 @@ SceneRoots:
   - {fileID: 130463910}
   - {fileID: 1174727470}
   - {fileID: 102045120}
+  - {fileID: 647205256}
