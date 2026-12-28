@@ -501,6 +501,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7689952714446091918, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+      propertyPath: ball
+      value: 
+      objectReference: {fileID: 873733315}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7100,6 +7104,11 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!54 &873733315 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 3119486990217497419, guid: e820ad5df545a43a5aeda7c9d4018448, type: 3}
+  m_PrefabInstance: {fileID: 130463910}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &943846196
 GameObject:
   m_ObjectHideFlags: 0
@@ -7829,6 +7838,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_Red
       objectReference: {fileID: 0}
+    - target: {fileID: 6488845062906933157, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+      propertyPath: ball
+      value: 
+      objectReference: {fileID: 873733315}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10355,9 +10368,9 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 0}
   m_AABB:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_DirtyAABB: 1
+    m_Center: {x: 1, y: 1.5, z: 0}
+    m_Extent: {x: 1, y: 1.5, z: 3}
+  m_DirtyAABB: 0
 --- !u!1 &1447951019
 GameObject:
   m_ObjectHideFlags: 0
@@ -14245,9 +14258,9 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 0}
   m_AABB:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_DirtyAABB: 1
+    m_Center: {x: -1, y: 1.5, z: 0}
+    m_Extent: {x: 1, y: 1.5, z: 3}
+  m_DirtyAABB: 0
 --- !u!1 &1781743912
 GameObject:
   m_ObjectHideFlags: 0
