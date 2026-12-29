@@ -29,3 +29,10 @@ sysinfo.txt
 
 # macOS
 .DS_Store
+
+# Timing files ML-Agents writes on every Play
+/soccer-arena/Assets/ML-Agents/
+/soccer-arena/Assets/ML-Agents.meta
+
+# Training runs
+/results/
