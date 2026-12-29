@@ -32,6 +32,9 @@ public class PlayerShoot : MonoBehaviour
         get { return charging ? Mathf.Clamp01((Time.time - pressedTime) / chargeTime) : 0f; }
     }
 
+    // Number of shots so far, read by the developer panel
+    public int Shots { get; private set; }
+
     // Every frame: was the shoot key pressed or released?
     void Update()
     {
@@ -101,6 +104,7 @@ public class PlayerShoot : MonoBehaviour
         // Replace the ball's old velocity, so its previous movement doesn't affect the shot
         ball.linearVelocity = transform.forward * shotSpeed + Vector3.up * lift;
 
+        Shots++;
         lastShotTime = Time.time;
         releasedTime = -10f;
     }

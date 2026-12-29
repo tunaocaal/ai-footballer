@@ -23,6 +23,7 @@ public class GameManager : MonoBehaviour
 
     int redScore;
     int blueScore;
+    int draws;
     int step;
     float timeLeft;
     bool waitingForReset;
@@ -32,6 +33,12 @@ public class GameManager : MonoBehaviour
     Rigidbody[] bodies;
     Vector3[] startPositions;
     Quaternion[] startRotations;
+
+    // Read by the developer panel
+    public int RedScore { get { return redScore; } }
+    public int BlueScore { get { return blueScore; } }
+    public int Draws { get { return draws; } }
+    public int RoundsPlayed { get { return redScore + blueScore + draws; } }
 
     void Start()
     {
@@ -87,6 +94,8 @@ public class GameManager : MonoBehaviour
     // redResult: 1 = red scored, -1 = blue scored, 0 = time ran out
     void EndRound(int redResult)
     {
+        if (redResult == 0) draws++;
+
         redAgent.RoundEnded(redResult);
         blueAgent.RoundEnded(-redResult);
 
