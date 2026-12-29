@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour
     public Rigidbody bluePlayer;
     public TMP_Text scoreText;
     public TMP_Text timeText;
-    public TMP_Text stepText;         // number of rounds played
+    public TMP_Text stepText;         // how many steps the network has trained for
 
     public float matchDuration = 30f; // round length (seconds)
     public float resetDelay = 2f;     // wait before the reset after a goal or time-out (seconds)
@@ -24,7 +24,6 @@ public class GameManager : MonoBehaviour
     int redScore;
     int blueScore;
     int draws;
-    int step;
     float timeLeft;
     bool waitingForReset;
 
@@ -61,6 +60,9 @@ public class GameManager : MonoBehaviour
             startPositions[i] = bodies[i].position;
             startRotations[i] = bodies[i].rotation;
         }
+
+        // Show the more trained one if the players use different networks
+        stepText.text = SoccerAgent.FormatStep(Mathf.Max(redAgent.NetworkStep, blueAgent.NetworkStep));
 
         UpdateScoreText();
         BeginRound();
@@ -124,9 +126,6 @@ public class GameManager : MonoBehaviour
         ResetPositions();
         redAgent.RoundStarted();
         blueAgent.RoundStarted();
-
-        step++;
-        stepText.text = step.ToString("0000");
 
         timeLeft = matchDuration;
         UpdateTimeText();

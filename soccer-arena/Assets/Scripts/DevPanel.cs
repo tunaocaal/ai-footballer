@@ -20,7 +20,7 @@ public class DevPanel : MonoBehaviour
     const float RowHeight = 17f;
     const float ButtonHeight = 22f;
     const float Space = 6f;          // between the groups of rows
-    const int Rows = 11;
+    const int Rows = 12;
 
     const float MeasureEvery = 0.5f; // how often speed and FPS are refreshed (real seconds)
 
@@ -64,7 +64,7 @@ public class DevPanel : MonoBehaviour
 
         public string Controller
         {
-            get { return behavior.IsInHeuristicMode() ? "Keyboard" : behavior.Model != null ? behavior.Model.name : "Trainer"; }
+            get { return behavior.IsInHeuristicMode() ? "Keyboard" : behavior.Model != null ? agent.NetworkName : "Trainer"; }
         }
     }
 
@@ -129,6 +129,7 @@ public class DevPanel : MonoBehaviour
         rowY = panel.y + Padding;
         Row("", "Red", "Blue", RedText, BlueText);
         Row("Controlled by", red.Controller, blue.Controller);
+        Row("Trained steps", SoccerAgent.FormatStep(red.agent.NetworkStep), SoccerAgent.FormatStep(blue.agent.NetworkStep));
         Row("Goals", Share(game.RedScore), Share(game.BlueScore));
         Row("Shots", red.shooter.Shots.ToString(), blue.shooter.Shots.ToString());
         Row("Shot power", Percent(red.shooter.CurrentCharge), Percent(blue.shooter.CurrentCharge));

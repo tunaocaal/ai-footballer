@@ -1,3 +1,4 @@
+using System.Globalization;
 using Unity.MLAgents;
 using Unity.MLAgents.Actuators;
 using Unity.MLAgents.Policies;
@@ -28,6 +29,37 @@ public class SoccerAgent : Agent
     public static bool IsTraining
     {
         get { return Academy.Instance.IsCommunicatorOn; }
+    }
+
+    // The network's name without its step: learning-1-4999935 -> learning-1
+    public string NetworkName
+    {
+        get { return behavior.Model == null ? "" : behavior.Model.name.Substring(0, StepStart); }
+    }
+
+    // How many steps the network has trained for, read from the end of its file name. 0 without a network
+    public int NetworkStep
+    {
+        get { return behavior.Model != null && int.TryParse(behavior.Model.name.Substring(StepStart).TrimStart('-'), out int step) ? step : 0; }
+    }
+
+    // At least 4 digits, dots only in larger numbers: 0000, 0950, 25.000, 1.000.000
+    public static string FormatStep(int step)
+    {
+        if (step < 10000) return step.ToString("0000");
+        return step.ToString("#,0", CultureInfo.InvariantCulture).Replace(',', '.');
+    }
+
+    // Where the step begins in the file name. Trained networks are named like learning-1-4999935
+    int StepStart
+    {
+        get
+        {
+            string name = behavior.Model.name;
+            int dash = name.LastIndexOf('-');
+            bool hasStep = dash > 0 && name.IndexOf('-') != dash; // learning-1 alone has no step
+            return hasStep ? dash : name.Length;
+        }
     }
 
     // How far the ball is toward the opponent's goal
