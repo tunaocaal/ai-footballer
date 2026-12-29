@@ -5838,6 +5838,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_Blue
       objectReference: {fileID: 0}
+    - target: {fileID: 4993457256369569756, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+      propertyPath: ball
+      value: 
+      objectReference: {fileID: 873733315}
+    - target: {fileID: 4993457256369569756, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
+      propertyPath: opponent
+      value: 
+      objectReference: {fileID: 910173573}
     - target: {fileID: 6666439149593305261, guid: dba9b76d8403943d9aee145f9374ae51, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4
@@ -19261,11 +19269,12 @@ MonoBehaviour:
   bluePlayer: {fileID: 1761444687}
   scoreText: {fileID: 1239431430}
   timeText: {fileID: 677176975}
-  matchDuration: 20
+  stepText: {fileID: 1735756609}
+  matchDuration: 30
   resetDelay: 2
-  ballRandomRange: 2
-  playerRandomRange: 1
-  playerRandomAngle: 30
+  randomStart: 1
+  randomArea: {x: 8, y: 5}
+  minStartDistance: 1.5
 --- !u!4 &647205256
 Transform:
   m_ObjectHideFlags: 0
@@ -20911,6 +20920,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player_Red
       objectReference: {fileID: 0}
+    - target: {fileID: 6140817794509255477, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+      propertyPath: ball
+      value: 
+      objectReference: {fileID: 873733315}
+    - target: {fileID: 6140817794509255477, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
+      propertyPath: opponent
+      value: 
+      objectReference: {fileID: 1761444687}
     - target: {fileID: 6488845062906933157, guid: 35a56da9d87f943c3b5cdc6a88c38798, type: 3}
       propertyPath: ball
       value: 

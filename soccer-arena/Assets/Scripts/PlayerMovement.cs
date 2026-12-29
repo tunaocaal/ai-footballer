@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Moves the player with the chosen keys and turns it to face the way it is going.
+// Moves the player with the chosen keys (or as SoccerAgent says) and turns it to face the way it is going.
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovement : MonoBehaviour
 {
@@ -15,6 +15,8 @@ public class PlayerMovement : MonoBehaviour
     public Key leftKey = Key.A;
     public Key rightKey = Key.D;
 
+    [HideInInspector] public bool useKeyboard = true; // SoccerAgent turns this off when a network plays
+
     Rigidbody rb;
     Vector3 direction;    // which way to go on the field
 
@@ -26,18 +28,27 @@ public class PlayerMovement : MonoBehaviour
     // Every frame: which keys are pressed?
     void Update()
     {
-        direction = Vector3.zero;
+        if (!useKeyboard) return;
+
+        Vector3 pressed = Vector3.zero;
 
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
+        if (keyboard != null)
+        {
+            if (keyboard[rightKey].isPressed) pressed.x += 1;
+            if (keyboard[leftKey].isPressed) pressed.x -= 1;
+            if (keyboard[upKey].isPressed) pressed.z += 1;
+            if (keyboard[downKey].isPressed) pressed.z -= 1;
+        }
 
-        if (keyboard[rightKey].isPressed) direction.x += 1;
-        if (keyboard[leftKey].isPressed) direction.x -= 1;
-        if (keyboard[upKey].isPressed) direction.z += 1;
-        if (keyboard[downKey].isPressed) direction.z -= 1;
+        Move(pressed);
+    }
 
+    // Sets which way to go until the next call
+    public void Move(Vector3 newDirection)
+    {
         // Don't go faster diagonally
-        direction = direction.normalized;
+        direction = newDirection.normalized;
     }
 
     // Every physics step: apply speed and rotation

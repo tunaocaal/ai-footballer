@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// With the chosen key, shoots the ball in front of the player in the direction it faces.
+// With the chosen key (or when SoccerAgent says so), shoots the ball in front of the player in the direction it faces.
 // A short press gives a low shot, holding gives a high one. The shot happens when the key is released.
 public class PlayerShoot : MonoBehaviour
 {
@@ -18,6 +18,8 @@ public class PlayerShoot : MonoBehaviour
 
     public Rigidbody ball;           // set in the scene
 
+    [HideInInspector] public bool useKeyboard = true; // SoccerAgent turns this off when a network plays
+
     bool charging;
     float pressedTime;
     float releasedTime = -10f;
@@ -33,11 +35,27 @@ public class PlayerShoot : MonoBehaviour
     // Every frame: was the shoot key pressed or released?
     void Update()
     {
+        if (!useKeyboard) return;
+
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null) return;
 
         if (keyboard[shootKey].wasPressedThisFrame) Press();
         if (keyboard[shootKey].wasReleasedThisFrame) Release();
+    }
+
+    // The same as holding down or letting go of the shoot key
+    public void HoldButton(bool held)
+    {
+        if (held && !charging) Press();
+        if (!held) Release();
+    }
+
+    // Forgets a shot that was being prepared
+    public void CancelShot()
+    {
+        charging = false;
+        releasedTime = -10f;
     }
 
     void Press()
