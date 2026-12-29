@@ -6,12 +6,16 @@
 
 ## Status
 
-The first network, `learning-1`, is still training and will be added here when it is done. Until then, both players are controlled with the keyboard.
+The first network, `learning-1`, is ready. It trained for 20 million steps, and both players use it when you press Play.
+
+![ELO rating of learning-1 during training, from 1,200 to 1,906](training/learning-1-elo.png)
 
 ## Play
 
 1. Open the `soccer-arena` folder with Unity 6000.7.1f1.
-2. Open `Assets/Scenes/Arena.unity` and press Play.
+2. Open `Assets/Scenes/Arena.unity` and press Play to watch the two networks play.
+
+To play yourself, select `Player_Red` or `Player_Blue` in the scene and set `Behavior Type` to `Heuristic Only` in its `Behavior Parameters`.
 
 | Player | Move | Shoot |
 |---|---|---|
@@ -36,7 +40,7 @@ Each version gets less help than the one before and has to work out more by itse
 
 | Version | What the players see | Status |
 |---|---|---|
-| `learning-1` | Exact positions and speeds | Training |
+| `learning-1` | Exact positions and speeds | Done, 20 million steps |
 | `learning-2` | Positions only, they have to work out the speeds themselves | Planned |
 | `learning-3` | Only what their rays hit, like looking around | Planned |
 
