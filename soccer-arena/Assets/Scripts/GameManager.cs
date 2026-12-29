@@ -146,6 +146,7 @@ public class GameManager : MonoBehaviour
     Vector3[] RandomPositions()
     {
         Vector3[] positions = new Vector3[bodies.Length];
+        Vector3 center = transform.position; // the GameManager sits in the middle of its field
 
         for (int i = 0; i < positions.Length; i++)
         {
@@ -153,7 +154,7 @@ public class GameManager : MonoBehaviour
             {
                 float x = Random.Range(-randomArea.x, randomArea.x);
                 float z = Random.Range(-randomArea.y, randomArea.y);
-                positions[i] = new Vector3(x, startPositions[i].y, z);
+                positions[i] = new Vector3(center.x + x, startPositions[i].y, center.z + z);
             }
             while (IsTooClose(positions, i));
         }

@@ -50,8 +50,9 @@ public class SoccerAgent : Agent
         AddPlayer(sensor, rb);
         AddPlayer(sensor, opponent);
 
-        AddFlat(sensor, ball.position / PositionScale);
-        sensor.AddObservation(ball.position.y / PositionScale);
+        Vector3 ballPosition = FromCenter(ball);
+        AddFlat(sensor, ballPosition / PositionScale);
+        sensor.AddObservation(ballPosition.y / PositionScale);
         AddFlat(sensor, ball.linearVelocity / SpeedScale);
         sensor.AddObservation(ball.linearVelocity.y / SpeedScale);
 
@@ -61,9 +62,15 @@ public class SoccerAgent : Agent
     // Position, speed and facing direction
     void AddPlayer(VectorSensor sensor, Rigidbody player)
     {
-        AddFlat(sensor, player.position / PositionScale);
+        AddFlat(sensor, FromCenter(player) / PositionScale);
         AddFlat(sensor, player.linearVelocity / SpeedScale);
         AddFlat(sensor, player.rotation * Vector3.forward);
+    }
+
+    // Position measured from the center of this field (training plays on many fields side by side)
+    Vector3 FromCenter(Rigidbody body)
+    {
+        return body.position - transform.parent.position;
     }
 
     // Both players see the field as if they attack to the right, so one network can play on either side
