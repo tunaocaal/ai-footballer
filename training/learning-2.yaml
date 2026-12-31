@@ -1,0 +1,42 @@
+# Second network: the same training as learning-1, but the players are not told any speeds.
+# They see the last 3 moments instead (set on the player prefabs).
+# The numbers are meant for 256 fields at once (see train.sh). With fewer fields, lower
+# buffer_size and the self_play steps too.
+behaviors:
+  learning-2:
+    trainer_type: ppo
+
+    hyperparameters:
+      batch_size: 2048
+      buffer_size: 40960                 # about 160 decisions from every field
+      learning_rate: 0.0003
+      learning_rate_schedule: constant   # the opponent keeps getting better, so keep learning at the same speed
+      beta: 0.005                        # how much it tries random things
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+
+    network_settings:
+      normalize: false                   # SoccerAgent already scales the numbers
+      hidden_units: 256
+      num_layers: 2
+
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+
+    # Plays half the time against its latest self, half against one of its last 20 saved versions
+    self_play:
+      save_steps: 100000
+      team_change: 400000
+      swap_steps: 80000                  # a new opponent about once per round (256 fields x 300 decisions)
+      window: 20
+      play_against_latest_model_ratio: 0.5
+      initial_elo: 1200.0
+
+    time_horizon: 100                    # learn from pieces of 10 seconds, so the data stays fresh
+    max_steps: 30000000
+    summary_freq: 100000
+    checkpoint_interval: 1000000
+    keep_checkpoints: 40                 # keep all of them, to compare the early networks with the later ones
