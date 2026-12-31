@@ -148,6 +148,10 @@ public class SoccerAgent : Agent
     {
         shooter.CancelShot();
         lastProgress = BallProgress;
+
+        // Forget the moments before the round, or the jump to the new places looks like very fast movement.
+        // In training the memory is already empty here, because the next round starts right away
+        if (!IsTraining) EndEpisode();
     }
 
     // GameManager calls this at the end of a round. result: 1 = won, -1 = lost, 0 = time ran out
