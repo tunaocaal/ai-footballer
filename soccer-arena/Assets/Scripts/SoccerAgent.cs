@@ -14,6 +14,7 @@ public class SoccerAgent : Agent
     public Rigidbody ball;                 // set in the scene
     public float attackDirection = 1f;     // 1 = attacks the right goal, -1 = attacks the left goal
     public float progressReward = 0.01f;   // small reward per unit the ball moves toward the opponent's goal
+    public bool seesSpeed = false;         // learning-1 is told the speeds, learning-2 works them out from the last 3 moments
 
     // Divide by these to keep the numbers the network sees roughly between -1 and 1
     const float PositionScale = 10f;
@@ -76,7 +77,8 @@ public class SoccerAgent : Agent
         behavior = GetComponent<BehaviorParameters>();
     }
 
-    // What the network sees: 19 numbers
+    // What the network sees: 19 numbers with the speeds, 12 without.
+    // Must match Space Size in Behavior Parameters. Stacked Vectors there adds the moments before
     public override void CollectObservations(VectorSensor sensor)
     {
         AddPlayer(sensor, rb);
@@ -85,17 +87,20 @@ public class SoccerAgent : Agent
         Vector3 ballPosition = FromCenter(ball);
         AddFlat(sensor, ballPosition / PositionScale);
         sensor.AddObservation(ballPosition.y / PositionScale);
-        AddFlat(sensor, ball.linearVelocity / SpeedScale);
-        sensor.AddObservation(ball.linearVelocity.y / SpeedScale);
+        if (seesSpeed)
+        {
+            AddFlat(sensor, ball.linearVelocity / SpeedScale);
+            sensor.AddObservation(ball.linearVelocity.y / SpeedScale);
+        }
 
         sensor.AddObservation(shooter.CurrentCharge);
     }
 
-    // Position, speed and facing direction
+    // Position, speed if the network is told it, and facing direction
     void AddPlayer(VectorSensor sensor, Rigidbody player)
     {
         AddFlat(sensor, FromCenter(player) / PositionScale);
-        AddFlat(sensor, player.linearVelocity / SpeedScale);
+        if (seesSpeed) AddFlat(sensor, player.linearVelocity / SpeedScale);
         AddFlat(sensor, player.rotation * Vector3.forward);
     }
 
