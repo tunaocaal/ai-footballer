@@ -63,7 +63,7 @@ To play yourself, select `Player_Red` or `Player_Blue` in the scene and set `Beh
 
 Hold the shoot key for a higher shot. Every round lasts 30 seconds or until a goal, and starts with the ball and the players in random places.
 
-In the editor, a developer panel at the bottom left shows match data, colors what the players see and changes the game speed. Press X to hide it, V to turn the colors on or off and 1 to 7 to pick a speed.
+In the editor, a developer panel at the top left picks which version plays as red and as blue, colors what `learning-3` sees and changes the game speed. Press X to hide it, V to turn the colors on or off and 1 to 7 to pick a speed.
 
 ## Train
 

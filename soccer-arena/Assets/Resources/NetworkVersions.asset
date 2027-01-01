@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e54e591df50d446b79fbb5af9217bd46, type: 3}
+  m_Name: NetworkVersions
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkVersions
+  versions:
+  - name: learning-1
+    network: {fileID: 5022602860645237092, guid: dc4bd26bb59ae4088b7839639157f7a4, type: 3}
+    seesSpeed: 1
+    limitedView: 0
+    moments: 1
+  - name: learning-2
+    network: {fileID: 5022602860645237092, guid: fb1c5dfc066cc4c6ea145f4f7484153b, type: 3}
+    seesSpeed: 0
+    limitedView: 0
+    moments: 3
+  - name: learning-3
+    network: {fileID: 5022602860645237092, guid: 6031789f7e74b40979365551b7e5ad02, type: 3}
+    seesSpeed: 0
+    limitedView: 1
+    moments: 3

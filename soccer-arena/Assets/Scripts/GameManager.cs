@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
     Vector3[] startPositions;
     Quaternion[] startRotations;
 
-    // Read by the developer panel
+    // For measuring how good a network is
     public int RedScore { get { return redScore; } }
     public int BlueScore { get { return blueScore; } }
     public int Draws { get { return draws; } }
@@ -60,6 +60,17 @@ public class GameManager : MonoBehaviour
             startPositions[i] = bodies[i].position;
             startRotations[i] = bodies[i].rotation;
         }
+
+        RestartMatch();
+    }
+
+    // Starts again from 0 - 0. The developer panel calls this after it changes a network
+    public void RestartMatch()
+    {
+        StopAllCoroutines(); // a round may be waiting to start
+        redScore = 0;
+        blueScore = 0;
+        draws = 0;
 
         // Show the more trained one if the players use different networks
         stepText.text = SoccerAgent.FormatStep(Mathf.Max(redAgent.NetworkStep, blueAgent.NetworkStep));

@@ -80,6 +80,28 @@ public class SoccerAgent : Agent
         behavior = GetComponent<BehaviorParameters>();
     }
 
+    // Is this the network that plays as this player?
+    public bool Uses(NetworkVersions.Version version)
+    {
+        return !behavior.IsInHeuristicMode() && behavior.Model == version.network;
+    }
+
+    // Lets another network play as this player. ML-Agents reads the settings again when the agent is turned on
+    public void UseNetwork(NetworkVersions.Version version)
+    {
+        enabled = false;
+
+        seesSpeed = version.seesSpeed;
+        limitedView = version.limitedView;
+        behavior.BrainParameters.VectorObservationSize = limitedView ? 15 : seesSpeed ? 19 : 12;
+        behavior.BrainParameters.NumStackedVectorObservations = version.moments;
+        behavior.BehaviorName = version.name;
+        behavior.BehaviorType = BehaviorType.Default;
+        behavior.Model = version.network;
+
+        enabled = true;
+    }
+
     // What the network sees: 19 numbers with the speeds, 12 without, 15 with the limited view.
     // Must match Space Size in Behavior Parameters. Stacked Vectors there adds the moments before
     public override void CollectObservations(VectorSensor sensor)
