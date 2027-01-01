@@ -3,8 +3,8 @@ using Unity.MLAgents.Policies;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Developer panel at the bottom left: shows what is going on in the match and changes the game speed.
-// X hides or shows it, the number keys pick a speed (1 = the first button).
+// Developer panel at the bottom left: shows what is going on in the match, colors what the players see and changes the game speed.
+// X hides or shows it, V is the view button, the number keys pick a speed (1 = the first button).
 // No need to add it to an object, it creates itself. Left out of release builds and training.
 public class DevPanel : MonoBehaviour
 {
@@ -68,6 +68,12 @@ public class DevPanel : MonoBehaviour
         }
     }
 
+    // Players that see the whole field have no area to color
+    bool HasViewArea
+    {
+        get { return red.agent.limitedView || blue.agent.limitedView; }
+    }
+
     [RuntimeInitializeOnLoadMethod]
     static void Create()
     {
@@ -88,6 +94,7 @@ public class DevPanel : MonoBehaviour
         if (keyboard != null)
         {
             if (keyboard[Key.X].wasPressedThisFrame) open = !open;
+            if (keyboard[Key.V].wasPressedThisFrame && HasViewArea) ViewArea.Show = !ViewArea.Show;
 
             for (int i = 0; i < Speeds.Length; i++)
             {
@@ -120,7 +127,7 @@ public class DevPanel : MonoBehaviour
         GUI.matrix = Matrix4x4.Scale(new Vector3(scale, scale, 1f));
         CreateStyles();
 
-        float height = Padding + Rows * RowHeight + 2f * Space + ButtonHeight + Padding;
+        float height = Padding + Rows * RowHeight + 3f * Space + 2f * ButtonHeight + Padding;
         Rect panel = new Rect(Margin, ScreenHeight - Margin - height, Width, height);
         GUI.color = Background;
         GUI.DrawTexture(panel, Texture2D.whiteTexture);
@@ -141,6 +148,7 @@ public class DevPanel : MonoBehaviour
         Row("Ball speed / height", SpeedOf(game.ball), Number(game.ball.position.y, "0.0") + " m");
         Row("Game speed / FPS", Number(reachedSpeed, "0.0#") + "x", Number(fps, "0"));
 
+        ViewButton(panel);
         SpeedButtons(panel);
     }
 
@@ -173,6 +181,18 @@ public class DevPanel : MonoBehaviour
         GUI.color = color;
         GUI.Label(area, text, label);
         GUI.color = Color.white;
+    }
+
+    // Colors the part of the field each player can see, green while it is on
+    void ViewButton(Rect panel)
+    {
+        Rect area = new Rect(panel.x + Padding, panel.yMax - Padding - 2f * ButtonHeight - Space, panel.width - 2f * Padding, ButtonHeight);
+
+        GUI.enabled = HasViewArea;
+        GUI.color = ViewArea.Show && HasViewArea ? Selected : Color.white;
+        if (GUI.Button(area, "Show what the players see", button)) ViewArea.Show = !ViewArea.Show;
+        GUI.color = Color.white;
+        GUI.enabled = true;
     }
 
     // One button per speed, the current one is green

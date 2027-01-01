@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-// Colors the part of the field this player can see. Only for watching, press V to hide or show it.
+// Colors the part of the field this player can see. Only for watching, the developer panel turns it on.
 // Players that see the whole field have no area.
 [RequireComponent(typeof(PlayerView), typeof(SoccerAgent))]
 public class ViewArea : MonoBehaviour
@@ -12,7 +11,7 @@ public class ViewArea : MonoBehaviour
     const int Slices = 60;               // more slices follow the round corners better
     const float AboveGround = 0.03f;     // just above the ground, so the two don't flicker
 
-    static bool show = true;
+    public static bool Show;             // off at the start, the same for every player
 
     PlayerView view;
     SoccerAgent agent;
@@ -21,9 +20,9 @@ public class ViewArea : MonoBehaviour
     readonly Vector3[] corners = new Vector3[Slices + 2];
 
     [RuntimeInitializeOnLoadMethod]
-    static void ShowAgain()
+    static void HideAgain()
     {
-        show = true;
+        Show = false;
     }
 
     void Start()
@@ -54,11 +53,7 @@ public class ViewArea : MonoBehaviour
 
     void LateUpdate()
     {
-        // One player reads the key for both
-        Keyboard keyboard = Keyboard.current;
-        if (agent.attackDirection > 0f && keyboard != null && keyboard.vKey.wasPressedThisFrame) show = !show;
-
-        area.enabled = show && agent.limitedView;
+        area.enabled = Show && agent.limitedView;
         if (area.enabled) UpdateMesh();
     }
 
