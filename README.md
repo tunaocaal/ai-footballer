@@ -1,6 +1,8 @@
-# Soccer Arena
+# AI Footballer
 
-1v1 cube soccer in Unity, where two AI players learn to play against each other with [ML-Agents](https://github.com/Unity-Technologies/ml-agents) self-play.
+Teaching an AI to play football like a real player, one version at a time.
+
+Two cube players learn by playing against each other in Unity, with [ML-Agents](https://github.com/Unity-Technologies/ml-agents) self-play. Nobody shows them how to play. The goal is a player that can adapt to any field, even one it has never seen, with other sizes and obstacles.
 
 ![Two learning-2 players playing against each other](Gameplay.gif)
 
@@ -12,7 +14,7 @@ Each version gets less help than the one before and has to work out more by itse
 |---|---|---|
 | `learning-1` | Exact positions and speeds | Done, 20 million steps |
 | `learning-2` | Positions only, they have to work out the speeds themselves | Done, 20 million steps |
-| `learning-3` | Only what their rays hit, like looking around | Planned |
+| `learning-3` | Only what is in front of them, in a 90 degree view | Training |
 
 ## Status
 
