@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-// Moves the player with the chosen keys (or as SoccerAgent says) and turns it to face the way it is going.
+// Moves the player as SoccerAgent says and turns it to face the way it is going.
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovement : MonoBehaviour
 {
@@ -9,39 +8,12 @@ public class PlayerMovement : MonoBehaviour
     public float acceleration = 40f;  // speeding up and slowing down (units/second²)
     public float turnSpeed = 720f;    // turning speed (degrees/second)
 
-    // Keys: set separately for each player in the Inspector
-    public Key upKey = Key.W;
-    public Key downKey = Key.S;
-    public Key leftKey = Key.A;
-    public Key rightKey = Key.D;
-
-    [HideInInspector] public bool useKeyboard = true; // SoccerAgent turns this off when a network plays
-
     Rigidbody rb;
     Vector3 direction;    // which way to go on the field
 
     void Awake()
     {
         rb = GetComponent<Rigidbody>();
-    }
-
-    // Every frame: which keys are pressed?
-    void Update()
-    {
-        if (!useKeyboard) return;
-
-        Vector3 pressed = Vector3.zero;
-
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard != null)
-        {
-            if (keyboard[rightKey].isPressed) pressed.x += 1;
-            if (keyboard[leftKey].isPressed) pressed.x -= 1;
-            if (keyboard[upKey].isPressed) pressed.z += 1;
-            if (keyboard[downKey].isPressed) pressed.z -= 1;
-        }
-
-        Move(pressed);
     }
 
     // Sets which way to go until the next call

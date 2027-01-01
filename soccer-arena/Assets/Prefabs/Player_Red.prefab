@@ -381,11 +381,6 @@ MonoBehaviour:
   maxSpeed: 6
   acceleration: 40
   turnSpeed: 720
-  upKey: 37
-  downKey: 33
-  leftKey: 15
-  rightKey: 18
-  useKeyboard: 1
 --- !u!114 &6488845062906933157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -406,9 +401,7 @@ MonoBehaviour:
   maxAngle: 60
   cooldown: 0.4
   buffer: 0.15
-  shootKey: 1
   ball: {fileID: 0}
-  useKeyboard: 1
 --- !u!114 &1598791236096194874
 MonoBehaviour:
   m_ObjectHideFlags: 0

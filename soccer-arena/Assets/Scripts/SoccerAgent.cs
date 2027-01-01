@@ -6,7 +6,7 @@ using Unity.MLAgents.Sensors;
 using UnityEngine;
 
 // Lets a neural network play as this player: tells it what is on the field and carries out what it decides.
-// Without a network the keyboard keeps working as usual.
+// Without a network the player stands still.
 [RequireComponent(typeof(PlayerMovement), typeof(PlayerShoot))]
 public class SoccerAgent : Agent
 {
@@ -83,7 +83,7 @@ public class SoccerAgent : Agent
     // Is this the network that plays as this player?
     public bool Uses(NetworkVersions.Version version)
     {
-        return !behavior.IsInHeuristicMode() && behavior.Model == version.network;
+        return behavior.Model == version.network;
     }
 
     // Lets another network play as this player. ML-Agents reads the settings again when the agent is turned on
@@ -96,7 +96,6 @@ public class SoccerAgent : Agent
         behavior.BrainParameters.VectorObservationSize = limitedView ? 15 : seesSpeed ? 19 : 12;
         behavior.BrainParameters.NumStackedVectorObservations = version.moments;
         behavior.BehaviorName = version.name;
-        behavior.BehaviorType = BehaviorType.Default;
         behavior.Model = version.network;
 
         enabled = true;
@@ -172,14 +171,9 @@ public class SoccerAgent : Agent
         sensor.AddObservation(value.z * attackDirection);
     }
 
-    // What the network decides: left/right, up/down and the shoot button, the same as on the keyboard
+    // What the network decides: left/right, up/down and the shoot button
     public override void OnActionReceived(ActionBuffers actions)
     {
-        bool human = behavior.IsInHeuristicMode();
-        movement.useKeyboard = human;
-        shooter.useKeyboard = human;
-        if (human) return;
-
         Vector3 direction = new Vector3(ToAxis(actions.DiscreteActions[0]), 0f, ToAxis(actions.DiscreteActions[1]));
         movement.Move(direction * attackDirection);
         shooter.HoldButton(actions.DiscreteActions[2] == 1);
@@ -195,8 +189,11 @@ public class SoccerAgent : Agent
         return action == 1 ? 1f : action == 2 ? -1f : 0f;
     }
 
-    // The keyboard is read in PlayerMovement and PlayerShoot, so there is nothing to do here
-    public override void Heuristic(in ActionBuffers actionsOut) { }
+    // ML-Agents asks this when there is no network: do nothing
+    public override void Heuristic(in ActionBuffers actionsOut)
+    {
+        actionsOut.DiscreteActions.Clear();
+    }
 
     // GameManager calls this after everyone is put in place
     public void RoundStarted()

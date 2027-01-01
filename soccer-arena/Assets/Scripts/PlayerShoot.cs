@@ -1,8 +1,7 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
-// With the chosen key (or when SoccerAgent says so), shoots the ball in front of the player in the direction it faces.
-// A short press gives a low shot, holding gives a high one. The shot happens when the key is released.
+// When SoccerAgent says so, shoots the ball in front of the player in the direction it faces.
+// A short press of the shoot button gives a low shot, holding gives a high one. The shot happens when it is released.
 public class PlayerShoot : MonoBehaviour
 {
     public float shotSpeed = 14f;    // forward speed of the shot (units/second)
@@ -12,13 +11,9 @@ public class PlayerShoot : MonoBehaviour
     public float reach = 1.5f;       // the ball can be hit from at most this far away (units)
     public float maxAngle = 60f;     // the ball can be at most this far to the side of the facing direction (degrees)
     public float cooldown = 0.4f;    // wait between two shots (seconds)
-    public float buffer = 0.15f;     // if the key is released slightly early, remember it for this long (seconds)
-
-    public Key shootKey = Key.Space; // shoot key, set for each player in the Inspector
+    public float buffer = 0.15f;     // if the button is released slightly early, remember it for this long (seconds)
 
     public Rigidbody ball;           // set in the scene
-
-    [HideInInspector] public bool useKeyboard = true; // SoccerAgent turns this off when a network plays
 
     bool charging;
     float pressedTime;
@@ -32,22 +27,10 @@ public class PlayerShoot : MonoBehaviour
         get { return charging ? Mathf.Clamp01((Time.time - pressedTime) / chargeTime) : 0f; }
     }
 
-    // Number of shots so far, read by the developer panel
+    // Number of shots so far, for measuring how good a network is
     public int Shots { get; private set; }
 
-    // Every frame: was the shoot key pressed or released?
-    void Update()
-    {
-        if (!useKeyboard) return;
-
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard == null) return;
-
-        if (keyboard[shootKey].wasPressedThisFrame) Press();
-        if (keyboard[shootKey].wasReleasedThisFrame) Release();
-    }
-
-    // The same as holding down or letting go of the shoot key
+    // Holds down or lets go of the shoot button
     public void HoldButton(bool held)
     {
         if (held && !charging) Press();
@@ -98,7 +81,7 @@ public class PlayerShoot : MonoBehaviour
 
     void Shoot()
     {
-        // Pick a value between low and high based on how long the key was held
+        // Pick a value between low and high based on how long the button was held
         float lift = Mathf.Lerp(shotLift, maxLift, charge);
 
         // Replace the ball's old velocity, so its previous movement doesn't affect the shot

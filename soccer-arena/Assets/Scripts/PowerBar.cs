@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Power bar above the player that fills up while the shoot key is held.
+// Power bar above the player that fills up while the shoot button is held.
 public class PowerBar : MonoBehaviour
 {
     public Transform back;            // dark background

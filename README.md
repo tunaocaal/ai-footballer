@@ -54,14 +54,7 @@ All of them also know how charged their own shot is. They decide where to move a
 1. Open the `soccer-arena` folder with Unity 6000.7.1f1.
 2. Open `Assets/Scenes/Arena.unity` and press Play to watch the two networks play.
 
-To play yourself, select `Player_Red` or `Player_Blue` in the scene and set `Behavior Type` to `Heuristic Only` in its `Behavior Parameters`.
-
-| Player | Move | Shoot |
-|---|---|---|
-| **Red** | W A S D | Space |
-| **Blue** | Arrow keys | Right Shift |
-
-Hold the shoot key for a higher shot. Every round lasts 30 seconds or until a goal, and starts with the ball and the players in random places.
+Every round lasts 30 seconds or until a goal, and starts with the ball and the players in random places.
 
 In the editor, a developer panel at the top left picks which version plays as red and as blue, colors what `learning-3` sees and changes the game speed. Press X to hide it, V to turn the colors on or off and 1 to 7 to pick a speed.
 
