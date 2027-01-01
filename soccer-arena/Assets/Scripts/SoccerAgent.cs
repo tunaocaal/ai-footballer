@@ -15,6 +15,7 @@ public class SoccerAgent : Agent
     public float attackDirection = 1f;     // 1 = attacks the right goal, -1 = attacks the left goal
     public float progressReward = 0.01f;   // small reward per unit the ball moves toward the opponent's goal
     public bool seesSpeed = false;         // learning-1 is told the speeds, learning-2 works them out from the last 3 moments
+    public bool limitedView = false;       // learning-3 only sees what is in front of it, see PlayerView
 
     // Divide by these to keep the numbers the network sees roughly between -1 and 1
     const float PositionScale = 10f;
@@ -23,6 +24,7 @@ public class SoccerAgent : Agent
     Rigidbody rb;
     PlayerMovement movement;
     PlayerShoot shooter;
+    PlayerView view;
     BehaviorParameters behavior;
     float lastProgress;
 
@@ -74,13 +76,20 @@ public class SoccerAgent : Agent
         rb = GetComponent<Rigidbody>();
         movement = GetComponent<PlayerMovement>();
         shooter = GetComponent<PlayerShoot>();
+        view = GetComponent<PlayerView>();
         behavior = GetComponent<BehaviorParameters>();
     }
 
-    // What the network sees: 19 numbers with the speeds, 12 without.
+    // What the network sees: 19 numbers with the speeds, 12 without, 15 with the limited view.
     // Must match Space Size in Behavior Parameters. Stacked Vectors there adds the moments before
     public override void CollectObservations(VectorSensor sensor)
     {
+        if (limitedView)
+        {
+            AddView(sensor);
+            return;
+        }
+
         AddPlayer(sensor, rb);
         AddPlayer(sensor, opponent);
 
@@ -94,6 +103,30 @@ public class SoccerAgent : Agent
         }
 
         sensor.AddObservation(shooter.CurrentCharge);
+    }
+
+    // Only what is in front of the player, measured from the player itself. It is not told where it stands or where the goals are
+    void AddView(VectorSensor sensor)
+    {
+        PlayerView.Sight ballSight = view.LookAt(ball);
+        AddSight(sensor, ballSight);
+        sensor.AddObservation(ballSight.up / view.height);
+
+        AddSight(sensor, view.LookAt(opponent));
+
+        for (int i = 0; i < PlayerView.WallDirections; i++) sensor.AddObservation(view.WallDistance(i) / PositionScale);
+
+        // Which way it faces, like a compass: the buttons move it along the field, not along its own view
+        AddFlat(sensor, rb.rotation * Vector3.forward);
+        sensor.AddObservation(shooter.CurrentCharge);
+    }
+
+    // Whether it is in view, how far it is and how far to the left or right
+    void AddSight(VectorSensor sensor, PlayerView.Sight sight)
+    {
+        sensor.AddObservation(sight.seen);
+        sensor.AddObservation(sight.distance / PositionScale);
+        sensor.AddObservation(sight.side / (view.width / 2f));
     }
 
     // Position, speed if the network is told it, and facing direction
